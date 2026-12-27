@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Muhtarım Online</title>
+<meta name="claude:search" content="Mavişehir için çevre sorunu bildirme uygulaması demosu. Kişi haritada sorun noktası seçip bildirir, aynı sorunu kaç kişinin bildirdiğini görür, çözüm aşamasını izler, Selam puanı toplar ve mahalle parkını büyütür. Mavi sokak tabelası görünümlü harita uygulaması.">
+<meta name="description" content="Mavişehir'de çevre sorunlarını bildir, kaç kişinin bildirdiğini gör, süreci izle.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B4A9E">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/stil.css">
+</head>
+<body data-gorunum="harita">
+<header class="ust">
+  <a class="tabela" href="#harita"><b>Muhtarım Online</b><span>Mavişehir Mahallesi</span></a>
+  <span class="demo">Demo: örnek veriler</span>
+  <a class="selam" href="#mahallem" id="ustSelam" hidden></a>
+</header>
+
+<main>
+  <section id="harita" aria-label="Sorun haritası">
+    <div id="map"></div>
+    <div class="suzgec" id="suzgec" role="group" aria-label="Kategoriye göre süz"></div>
+    <div class="nisan" id="nisan" hidden aria-hidden="true"><svg viewBox="0 0 40 52"><path d="M20 51C20 51 38 31 38 19a18 18 0 1 0-36 0c0 12 18 32 18 32z"/><circle cx="20" cy="19" r="7"/></svg></div>
+    <div class="yer-cubugu" id="yerCubugu" hidden>
+      <p id="yerBilgi">Haritayı kaydır, iğneyi sorunun üstüne getir.</p>
+      <div class="dugmeler">
+        <button type="button" class="ikincil" id="yerVazgec">Vazgeç</button>
+        <button type="button" class="ikincil" id="yerKonum">Konumumu bul</button>
+        <button type="button" class="ana" id="yerTamam">Burası</button>
+      </div>
+    </div>
+  </section>
+  <section id="panel" aria-live="polite"></section>
+</main>
+
+<nav class="alt" aria-label="Ana menü">
+  <a href="#harita" data-g="harita"></a>
+  <a href="#bildirimler" data-g="bildirimler"></a>
+  <button type="button" id="bildirBtn"></button>
+  <a href="#mahallem" data-g="mahallem"></a>
+  <a href="#yonetim" data-g="yonetim"></a>
+</nav>
+
+<dialog id="kart" aria-label="Ayrıntı"></dialog>
+<div id="bilgi" role="status"></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="js/harita-verisi.js"></script>
+<script src="js/mantik.js"></script>
+<script src="js/ornek-veri.js"></script>
+<script src="js/harita.js"></script>
+<script src="js/park.js"></script>
+<script src="js/uygulama.js"></script>
+</body>
+</html>
